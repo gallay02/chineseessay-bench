@@ -1,0 +1,307 @@
+{
+  "ESSAY_001": {
+    "original_model": "deepseek",
+    "prompt_id": "CE-NA-GR-000008",
+    "machine_scores": {
+      "content": {
+        "median": 24.0,
+        "mean": 24.0,
+        "std": 1.0,
+        "min": 23.0,
+        "max": 25.0,
+        "all_scores": {
+          "deepseek": 23.0,
+          "kimi": 25.0
+        }
+      },
+      "language": {
+        "median": 22.5,
+        "mean": 22.5,
+        "std": 0.5,
+        "min": 22.0,
+        "max": 23.0,
+        "all_scores": {
+          "deepseek": 22.0,
+          "kimi": 23.0
+        }
+      },
+      "structure": {
+        "median": 18.0,
+        "mean": 18.0,
+        "std": 0.0,
+        "min": 18.0,
+        "max": 18.0,
+        "all_scores": {
+          "deepseek": 18.0,
+          "kimi": 18.0
+        }
+      },
+      "creativity": {
+        "median": 17.0,
+        "mean": 17.0,
+        "std": 2.0,
+        "min": 15.0,
+        "max": 19.0,
+        "all_scores": {
+          "deepseek": 15.0,
+          "kimi": 19.0
+        }
+      },
+      "total": {
+        "median": 81.5,
+        "mean": 81.5,
+        "std": 3.5,
+        "min": 78.0,
+        "max": 85.0,
+        "all_scores": {
+          "deepseek": 78.0,
+          "kimi": 85.0
+        }
+      }
+    }
+  },
+  "ESSAY_002": {
+    "original_model": "deepseek",
+    "prompt_id": "CE-NA-GR-000002",
+    "machine_scores": {
+      "content": {
+        "median": 25.5,
+        "mean": 25.5,
+        "std": 0.5,
+        "min": 25.0,
+        "max": 26.0,
+        "all_scores": {
+          "deepseek": 25.0,
+          "kimi": 26.0
+        }
+      },
+      "language": {
+        "median": 24.5,
+        "mean": 24.5,
+        "std": 0.5,
+        "min": 24.0,
+        "max": 25.0,
+        "all_scores": {
+          "deepseek": 24.0,
+          "kimi": 25.0
+        }
+      },
+      "structure": {
+        "median": 18.5,
+        "mean": 18.5,
+        "std": 0.5,
+        "min": 18.0,
+        "max": 19.0,
+        "all_scores": {
+          "deepseek": 19.0,
+          "kimi": 18.0
+        }
+      },
+      "creativity": {
+        "median": 17.0,
+        "mean": 17.0,
+        "std": 1.0,
+        "min": 16.0,
+        "max": 18.0,
+        "all_scores": {
+          "deepseek": 16.0,
+          "kimi": 18.0
+        }
+      },
+      "total": {
+        "median": 85.5,
+        "mean": 85.5,
+        "std": 1.5,
+        "min": 84.0,
+        "max": 87.0,
+        "all_scores": {
+          "deepseek": 84.0,
+          "kimi": 87.0
+        }
+      }
+    }
+  },
+  "ESSAY_003": {
+    "original_model": "deepseek",
+    "prompt_id": "CE-NA-GR-000018",
+    "machine_scores": {
+      "content": {
+        "median": 27.0,
+        "mean": 27.0,
+        "std": 1.0,
+        "min": 26.0,
+        "max": 28.0,
+        "all_scores": {
+          "deepseek": 26.0,
+          "kimi": 28.0
+        }
+      },
+      "language": {
+        "median": 25.5,
+        "mean": 25.5,
+        "std": 0.5,
+        "min": 25.0,
+        "max": 26.0,
+        "all_scores": {
+          "deepseek": 25.0,
+          "kimi": 26.0
+        }
+      },
+      "structure": {
+        "median": 18.5,
+        "mean": 18.5,
+        "std": 1.5,
+        "min": 17.0,
+        "max": 20.0,
+        "all_scores": {
+          "deepseek": 17.0,
+          "kimi": 20.0
+        }
+      },
+      "creativity": {
+        "median": 16.0,
+        "mean": 16.0,
+        "std": 2.0,
+        "min": 14.0,
+        "max": 18.0,
+        "all_scores": {
+          "deepseek": 14.0,
+          "kimi": 18.0
+        }
+      },
+      "total": {
+        "median": 87.0,
+        "mean": 87.0,
+        "std": 5.0,
+        "min": 82.0,
+        "max": 92.0,
+        "all_scores": {
+          "deepseek": 82.0,
+          "kimi": 92.0
+        }
+      }
+    }
+  },
+  "ESSAY_004": {
+    "original_model": "deepseek",
+    "prompt_id": "CE-NA-GR-000016",
+    "machine_scores": {
+      "content": {
+        "median": 26.5,
+        "mean": 26.5,
+        "std": 1.5,
+        "min": 25.0,
+        "max": 28.0,
+        "all_scores": {
+          "deepseek": 25.0,
+          "kimi": 28.0
+        }
+      },
+      "language": {
+        "median": 24.5,
+        "mean": 24.5,
+        "std": 2.5,
+        "min": 22.0,
+        "max": 27.0,
+        "all_scores": {
+          "deepseek": 22.0,
+          "kimi": 27.0
+        }
+      },
+      "structure": {
+        "median": 18.5,
+        "mean": 18.5,
+        "std": 0.5,
+        "min": 18.0,
+        "max": 19.0,
+        "all_scores": {
+          "deepseek": 18.0,
+          "kimi": 19.0
+        }
+      },
+      "creativity": {
+        "median": 16.0,
+        "mean": 16.0,
+        "std": 2.0,
+        "min": 14.0,
+        "max": 18.0,
+        "all_scores": {
+          "deepseek": 14.0,
+          "kimi": 18.0
+        }
+      },
+      "total": {
+        "median": 85.5,
+        "mean": 85.5,
+        "std": 6.5,
+        "min": 79.0,
+        "max": 92.0,
+        "all_scores": {
+          "deepseek": 79.0,
+          "kimi": 92.0
+        }
+      }
+    }
+  },
+  "ESSAY_005": {
+    "original_model": "deepseek",
+    "prompt_id": "CE-NA-GR-000015",
+    "machine_scores": {
+      "content": {
+        "median": 25.0,
+        "mean": 25.0,
+        "std": 2.0,
+        "min": 23.0,
+        "max": 27.0,
+        "all_scores": {
+          "deepseek": 23.0,
+          "kimi": 27.0
+        }
+      },
+      "language": {
+        "median": 23.5,
+        "mean": 23.5,
+        "std": 1.5,
+        "min": 22.0,
+        "max": 25.0,
+        "all_scores": {
+          "deepseek": 22.0,
+          "kimi": 25.0
+        }
+      },
+      "structure": {
+        "median": 18.5,
+        "mean": 18.5,
+        "std": 0.5,
+        "min": 18.0,
+        "max": 19.0,
+        "all_scores": {
+          "deepseek": 18.0,
+          "kimi": 19.0
+        }
+      },
+      "creativity": {
+        "median": 15.5,
+        "mean": 15.5,
+        "std": 1.5,
+        "min": 14.0,
+        "max": 17.0,
+        "all_scores": {
+          "deepseek": 14.0,
+          "kimi": 17.0
+        }
+      },
+      "total": {
+        "median": 83.0,
+        "mean": 83.0,
+        "std": 6.0,
+        "min": 77.0,
+        "max": 89.0,
+        "all_scores": {
+          "deepseek": 77.0,
+          "kimi": 89.0
+        }
+      }
+    }
+  }
+}

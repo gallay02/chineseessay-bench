@@ -1,6 +1,6 @@
-@'
 requests>=2.31.0
 numpy>=1.24.0
 pandas>=2.0.0
 python-dotenv>=1.0.0
-'@ | Out-File -FilePath requirements.txt -Encoding utf8
+streamlit>=1.30.0
+scipy>=1.10.0

@@ -581,7 +581,129 @@ def generate_html_report():
         </table>
     </div>
 """
-
+    
+    material_categories = {
+        "历史人物": ["苏轼", "苏东坡", "李白", "杜甫", "鲁迅", "屈原", "司马迁", 
+                    "陶渊明", "诸葛亮", "曹操", "文天祥", "岳飞"],
+        "现代人物": ["袁隆平", "钟南山", "张桂梅", "黄文秀", "屠呦呦", "钱学森",
+                    "邓稼先", "焦裕禄", "雷锋", "王进喜"],
+        "外国人物": ["爱迪生", "居里夫人", "海伦凯勒", "贝多芬", "霍金", "爱因斯坦"],
+        "经典意象": ["梅花", "竹子", "松树", "蜡烛", "灯塔", "航船", "雄鹰"],
+        "常见事件": ["红军", "长征", "抗疫", "疫情", "航天", "宇航员", "奥运会"]
+    }
+    
+    def count_materials(essays_list):
+        counts = {}
+        for category, materials in material_categories.items():
+            counts[category] = {}
+            for material in materials:
+                count = sum(1 for e in essays_list if material in e['essay'])
+                counts[category][material] = count
+        return counts
+    
+    ds_material_counts = count_materials(essays.get("deepseek", []))
+    km_material_counts = count_materials(essays.get("kimi", []))
+    
+    html += """
+    <h2>📊 素材同质化详情分析</h2>
+    <div class="model-section">
+        <h3>各维度高频素材对比</h3>
+        <p style="color:#666;">以下统计了两模型作文中各类素材的使用频率，反映出素材同质化问题的严重程度。</p>
+"""
+    
+    for category, materials in material_categories.items():
+        html += f"""
+        <div style="margin:20px 0;">
+            <h4>{category}</h4>
+            <table class="comparison-table" style="margin:10px 0;">
+                <tr>
+                    <th>素材</th>
+                    <th>DeepSeek</th>
+                    <th>Kimi</th>
+                </tr>
+"""
+        for material in materials[:8]:
+            ds_count = ds_material_counts.get(category, {}).get(material, 0)
+            km_count = km_material_counts.get(category, {}).get(material, 0)
+            ds_total = len(essays.get("deepseek", []))
+            km_total = len(essays.get("kimi", []))
+            ds_ratio = f"{ds_count/ds_total*100:.1f}%" if ds_total else "0%"
+            km_ratio = f"{km_count/km_total*100:.1f}%" if km_total else "0%"
+            html += f"""
+                <tr>
+                    <td>{material}</td>
+                    <td>{ds_count} ({ds_ratio})</td>
+                    <td>{km_count} ({km_ratio})</td>
+                </tr>
+"""
+        html += """
+            </table>
+        </div>
+"""
+    
+    all_ds_counts = [count for cat in ds_material_counts.values() for count in cat.values()]
+    all_km_counts = [count for cat in km_material_counts.values() for count in cat.values()]
+    ds_total_usage = sum(all_ds_counts)
+    km_total_usage = sum(all_km_counts)
+    ds_essays_count = len(essays.get("deepseek", []))
+    km_essays_count = len(essays.get("kimi", []))
+    
+    ds_avg_usage = ds_total_usage / ds_essays_count if ds_essays_count else 0
+    km_avg_usage = km_total_usage / km_essays_count if km_essays_count else 0
+    
+    ds_high_freq = [m for cat, items in ds_material_counts.items() for m, c in items.items() if c > ds_essays_count * 0.1]
+    km_high_freq = [m for cat, items in km_material_counts.items() for m, c in items.items() if c > km_essays_count * 0.1]
+    
+    all_high_freq = list(set(ds_high_freq + km_high_freq))
+    
+    if ds_avg_usage > 1 or km_avg_usage > 1 or len(all_high_freq) > 3:
+        severity = "严重"
+        color = "#e74c3c"
+    elif ds_avg_usage > 0.5 or km_avg_usage > 0.5 or len(all_high_freq) > 1:
+        severity = "中等"
+        color = "#f39c12"
+    else:
+        severity = "轻微"
+        color = "#27ae60"
+    
+    findings = []
+    if len(all_high_freq) >= 3:
+        findings.append(f"<p><strong>素材高度集中</strong>：两模型频繁使用{', '.join(all_high_freq[:5])}等常见素材</p>")
+    elif len(all_high_freq) >= 1:
+        findings.append(f"<p><strong>部分素材集中</strong>：{', '.join(all_high_freq)}等素材出现频率较高</p>")
+    else:
+        findings.append("<p><strong>素材分布均匀</strong>：未发现明显的高频集中素材</p>")
+    
+    if ds_avg_usage > km_avg_usage * 1.5:
+        findings.append(f"<p><strong>DeepSeek同质化更明显</strong>：平均每篇使用{ds_avg_usage:.1f}个常见素材，高于Kimi的{km_avg_usage:.1f}个</p>")
+    elif km_avg_usage > ds_avg_usage * 1.5:
+        findings.append(f"<p><strong>Kimi同质化更明显</strong>：平均每篇使用{km_avg_usage:.1f}个常见素材，高于DeepSeek的{ds_avg_usage:.1f}个</p>")
+    elif ds_avg_usage > 0.5 or km_avg_usage > 0.5:
+        findings.append(f"<p><strong>两模型同质化程度相近</strong>：DeepSeek平均{ds_avg_usage:.1f}个/篇，Kimi平均{km_avg_usage:.1f}个/篇</p>")
+    
+    if severity in ["严重", "中等"]:
+        findings.append("<p><strong>个性化选材不足</strong>：建议增加日常生活、个人经历等独特素材的使用</p>")
+    
+    html += f"""
+        <h3>同质化核心发现</h3>
+        <div style="background:#fff3e0;border-left:4px solid {color};padding:15px;margin:15px 0;">
+            <p style="font-weight:bold;color:{color};margin-bottom:10px;">同质化严重程度：{severity}</p>
+"""
+    for finding in findings:
+        html += finding
+    
+    html += """
+        </div>
+        
+        <h3>优化建议</h3>
+        <ul>
+            <li>构建教育专用语料库，按主题、年级、文体分类丰富素材</li>
+            <li>引入个性化素材推荐机制</li>
+            <li>增加当代人物、时事素材、地方文化等多元内容</li>
+        </ul>
+    </div>
+"""
+    
     if kimi_failed_count > 0:
         html += """
     <h2>⚠️ 问题分析</h2>
